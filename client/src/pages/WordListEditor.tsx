@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import { useWordLists } from '../store/spellingStore'
 import type { WordList } from '../types'
@@ -10,19 +10,10 @@ export default function WordListEditor() {
   const navigate = useNavigate()
   const { addList, updateList, getList } = useWordLists()
 
-  const [name, setName] = useState('')
-  const [wordsText, setWordsText] = useState('')
+  const existing = !isNew && id ? getList(id) : undefined
+  const [name, setName] = useState(existing?.name ?? '')
+  const [wordsText, setWordsText] = useState(existing?.words.join('\n') ?? '')
   const [error, setError] = useState('')
-
-  useEffect(() => {
-    if (!isNew && id) {
-      const existing = getList(id)
-      if (existing) {
-        setName(existing.name)
-        setWordsText(existing.words.join('\n'))
-      }
-    }
-  }, [id])
 
   const handleSave = () => {
     const trimmedName = name.trim()

@@ -34,18 +34,31 @@ export default function Session() {
 
   const speak = useCallback((word: string) => {
     window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(word)
-    utterance.rate = 0.8
-    utterance.pitch = 1.1
-    utterance.onstart = () => setIsSpeaking(true)
-    utterance.onend = () => { setIsSpeaking(false); inputRef.current?.focus() }
-    window.speechSynthesis.speak(utterance)
+
+    const doSpeak = () => {
+      const utterance = new SpeechSynthesisUtterance(word)
+      utterance.rate = 0.8
+      utterance.pitch = 1.1
+      utterance.onstart = () => setIsSpeaking(true)
+      utterance.onend = () => { setIsSpeaking(false); inputRef.current?.focus() }
+      window.speechSynthesis.speak(utterance)
+    }
+
+    // Chrome loads voices asynchronously; wait if not yet available
+    const voices = window.speechSynthesis.getVoices()
+    if (voices.length > 0) {
+      // Small delay needed after cancel() in Chrome to avoid silent failure
+      setTimeout(doSpeak, 50)
+    } else {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.onvoiceschanged = null
+        doSpeak()
+      }
+    }
   }, [])
 
   useEffect(() => {
     if (currentWord) speak(currentWord)
-    setInput('')
-    setFeedback(null)
     return () => window.speechSynthesis.cancel()
   }, [currentIndex, currentWord, speak])
 
@@ -66,6 +79,8 @@ export default function Session() {
       navigate(`/report/${sessionId}`)
     } else {
       setCurrentIndex(i => i + 1)
+      setInput('')
+      setFeedback(null)
     }
   }, [isLast, results, id, wordList, saveSession, navigate])
 
