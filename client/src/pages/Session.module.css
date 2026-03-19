@@ -1,0 +1,135 @@
+/* ── Page ── */
+.page {
+  min-height: 100vh;
+  background: #1A1A2E;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Progress bar ── */
+.progressTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.progressFill {
+  height: 100%;
+  background: #FFD93D;
+  transition: width 0.5s ease;
+  border-radius: 0 3px 3px 0;
+}
+
+/* ── Top bar ── */
+.topBar {
+  position: absolute;
+  top: 1rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quitBtn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #aaa;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+.counter {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  color: #8888aa;
+}
+
+/* ── Main card ── */
+.card {
+  background: #fff;
+  border: 4px solid #FFD93D;
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 #FFD93D;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+}
+
+/* ── Speak button ── */
+.speakBtn {
+  background: #FFD93D;
+  border: 3px solid #1A1A2E;
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  font-size: 2.5rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #1A1A2E;
+  margin-bottom: 1.5rem;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+.speakBtnActive {
+  background: #4ECDC4;
+  cursor: default;
+  animation: float 1s ease-in-out infinite;
+}
+
+/* ── Word input ── */
+.wordInput {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.6rem;
+  font-family: 'Fredoka', sans-serif;
+  text-align: center;
+  border: 3px solid #1A1A2E;
+  border-radius: 14px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  letter-spacing: 2px;
+}
+.wordInput:focus          { border-color: #6C5CE7; }
+.wordInputCorrect         { border-color: #4ECDC4 !important; background: #E8FAF8; }
+.wordInputWrong           { border-color: #FF6B6B !important; background: #FFF0F0; }
+
+/* ── Submit button ── */
+.submitBtn {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.9rem;
+  background: #6C5CE7;
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.3rem;
+  border: 3px solid #1A1A2E;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 #1A1A2E;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.submitBtn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #1A1A2E;
+}
+.submitBtn:disabled {
+  background: #e0e0e0;
+  color: #aaa;
+  border-color: #ddd;
+  box-shadow: none;
+  cursor: default;
+}

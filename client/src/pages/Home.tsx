@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import { useWordLists, useSessions } from '../store/spellingStore'
+import styles from './Home.module.css'
 
-const CARD_COLORS = [
-  { bg: '#FF6B6B', shadow: '#c94a4a', text: '#fff' },
-  { bg: '#4ECDC4', shadow: '#32a89f', text: '#fff' },
-  { bg: '#FFD93D', shadow: '#c9a820', text: '#1A1A2E' },
-  { bg: '#6C5CE7', shadow: '#4a3db0', text: '#fff' },
-  { bg: '#FF8FB1', shadow: '#c96b8a', text: '#fff' },
-  { bg: '#A8EDCA', shadow: '#6bc49a', text: '#1A1A2E' },
+const CARD_CLASSES = [
+  { card: styles.card0, textMain: styles.textLight, textMuted: styles.textLightMuted },
+  { card: styles.card1, textMain: styles.textLight, textMuted: styles.textLightMuted },
+  { card: styles.card2, textMain: styles.textDark,  textMuted: styles.textDarkMuted  },
+  { card: styles.card3, textMain: styles.textLight, textMuted: styles.textLightMuted },
+  { card: styles.card4, textMain: styles.textLight, textMuted: styles.textLightMuted },
+  { card: styles.card5, textMain: styles.textDark,  textMuted: styles.textDarkMuted  },
 ]
 
 export default function Home() {
@@ -15,165 +16,56 @@ export default function Home() {
   const { sessions } = useSessions()
 
   return (
-    <div style={{ minHeight: '100vh', background: '#FFFBF0' }}>
-      {/* Header */}
-      <header style={{
-        background: '#1A1A2E',
-        padding: '1.5rem 2rem',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-      }}>
-        <div>
-          <h1 style={{
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: '2.5rem',
-            color: '#FFD93D',
-            margin: 0,
-            letterSpacing: '-0.5px',
-            lineHeight: 1,
-          }}>
-            ⭐ Spell Star
-          </h1>
-          <p style={{ color: '#8888aa', margin: '4px 0 0', fontSize: '0.9rem' }}>
-            Practice makes perfect!
-          </p>
-        </div>
+    <div className="min-h-screen bg-cream">
+      <header className="bg-navy px-8 py-6">
+        <h1 className="font-display text-yellow text-[2.5rem] m-0 leading-none">
+          ⭐ Spell Star
+        </h1>
+        <p className="text-[#8888aa] mt-1 text-sm m-0">Practice makes perfect!</p>
       </header>
 
-      <main style={{ maxWidth: '720px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-
-        {/* Word Lists section */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-          <h2 style={{
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: '1.75rem',
-            margin: 0,
-            color: '#1A1A2E',
-          }}>
-            Word Lists
-          </h2>
-          <Link to="/list/new" style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '6px',
-            background: '#FFD93D',
-            color: '#1A1A2E',
-            fontFamily: "'Nunito', sans-serif",
-            fontWeight: 800,
-            fontSize: '0.95rem',
-            padding: '0.6rem 1.25rem',
-            borderRadius: '50px',
-            textDecoration: 'none',
-            border: '3px solid #1A1A2E',
-            boxShadow: '3px 3px 0 #1A1A2E',
-            transition: 'transform 0.1s, box-shadow 0.1s',
-          }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLAnchorElement).style.transform = 'translate(-1px,-1px)'
-              ;(e.currentTarget as HTMLAnchorElement).style.boxShadow = '4px 4px 0 #1A1A2E'
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLAnchorElement).style.transform = ''
-              ;(e.currentTarget as HTMLAnchorElement).style.boxShadow = '3px 3px 0 #1A1A2E'
-            }}
-          >
-            + New List
-          </Link>
+      <main className="max-w-3xl mx-auto px-6 py-8">
+        <div className="flex justify-between items-center mb-5">
+          <h2 className="font-display text-[1.75rem] text-navy m-0">Word Lists</h2>
+          <Link to="/list/new" className={styles.newListBtn}>+ New List</Link>
         </div>
 
         {lists.length === 0 ? (
-          <div style={{
-            textAlign: 'center',
-            padding: '4rem 2rem',
-            border: '3px dashed #ccc',
-            borderRadius: '20px',
-            color: '#aaa',
-          }}>
-            <div style={{ fontSize: '3.5rem', marginBottom: '1rem', lineHeight: 1 }}>📝</div>
-            <p style={{ fontFamily: "'Fredoka', sans-serif", fontSize: '1.4rem', color: '#bbb', margin: 0 }}>
-              No word lists yet!
-            </p>
-            <p style={{ marginTop: '0.5rem', fontSize: '0.95rem' }}>
-              Create your first list to start practising.
-            </p>
+          <div className="text-center py-16 px-8 border-[3px] border-dashed border-gray-300 rounded-[20px]">
+            <div className="text-[3.5rem] mb-4 leading-none">📝</div>
+            <p className="font-display text-[1.4rem] text-gray-300 m-0">No word lists yet!</p>
+            <p className="mt-2 text-sm text-gray-400">Create your first list to start practising.</p>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+          <div className="flex flex-col gap-3">
             {lists.map((list, i) => {
-              const col = CARD_COLORS[i % CARD_COLORS.length]
+              const col = CARD_CLASSES[i % CARD_CLASSES.length]
               return (
-                <div key={list.id} className="anim-slide-up" style={{
-                  animationDelay: `${i * 0.05}s`,
-                  background: col.bg,
-                  border: '3px solid #1A1A2E',
-                  borderRadius: '16px',
-                  boxShadow: `4px 4px 0 ${col.shadow}`,
-                  padding: '1rem 1.25rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '1rem',
-                }}>
+                <div
+                  key={list.id}
+                  className={`anim-slide-up ${styles.card} ${col.card}`}
+                  style={{ animationDelay: `${i * 0.05}s` }}
+                >
                   <div>
-                    <h3 style={{
-                      fontFamily: "'Fredoka', sans-serif",
-                      fontSize: '1.35rem',
-                      color: col.text,
-                      margin: 0,
-                    }}>
+                    <h3 className={`font-display text-[1.35rem] m-0 ${col.textMain}`}>
                       {list.name}
                     </h3>
-                    <p style={{
-                      color: col.text,
-                      opacity: 0.75,
-                      margin: '2px 0 0',
-                      fontSize: '0.85rem',
-                      fontWeight: 600,
-                    }}>
+                    <p className={`mt-0.5 text-sm font-semibold m-0 ${col.textMuted}`}>
                       {list.words.length} word{list.words.length !== 1 ? 's' : ''}
                     </p>
                   </div>
-                  <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                    <Link to={`/list/${list.id}/edit`} style={{
-                      padding: '0.45rem 0.9rem',
-                      background: 'rgba(255,255,255,0.35)',
-                      color: col.text,
-                      borderRadius: '10px',
-                      textDecoration: 'none',
-                      fontSize: '0.85rem',
-                      fontWeight: 800,
-                      border: '2px solid rgba(0,0,0,0.2)',
-                    }}>
+                  <div className="flex gap-2 shrink-0">
+                    <Link to={`/list/${list.id}/edit`} className={`${styles.editBtn} ${col.textMain}`}>
                       Edit
                     </Link>
                     <button
-                      onClick={() => {
-                        if (confirm(`Delete "${list.name}"?`)) deleteList(list.id)
-                      }}
-                      style={{
-                        padding: '0.45rem 0.7rem',
-                        background: 'rgba(0,0,0,0.15)',
-                        color: col.text,
-                        borderRadius: '10px',
-                        border: '2px solid rgba(0,0,0,0.2)',
-                        fontSize: '0.85rem',
-                        fontWeight: 800,
-                        cursor: 'pointer',
-                      }}
+                      onClick={() => { if (confirm(`Delete "${list.name}"?`)) deleteList(list.id) }}
+                      className={`${styles.deleteBtn} ${col.textMain}`}
                     >
                       🗑
                     </button>
                     {list.words.length > 0 && (
-                      <Link to={`/session/${list.id}`} style={{
-                        padding: '0.45rem 1rem',
-                        background: '#1A1A2E',
-                        color: '#FFD93D',
-                        borderRadius: '10px',
-                        textDecoration: 'none',
-                        fontSize: '0.85rem',
-                        fontWeight: 800,
-                      }}>
+                      <Link to={`/session/${list.id}`} className={styles.practiceBtn}>
                         Practice ▶
                       </Link>
                     )}
@@ -184,46 +76,24 @@ export default function Home() {
           </div>
         )}
 
-        {/* Recent Sessions */}
         {sessions.length > 0 && (
-          <div style={{ marginTop: '2.5rem' }}>
-            <h2 style={{
-              fontFamily: "'Fredoka', sans-serif",
-              fontSize: '1.75rem',
-              margin: '0 0 1rem',
-              color: '#1A1A2E',
-            }}>
-              Recent Sessions
-            </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div className="mt-10">
+            <h2 className="font-display text-[1.75rem] text-navy mt-0 mb-4">Recent Sessions</h2>
+            <div className="flex flex-col gap-3">
               {sessions.slice(0, 5).map(session => {
                 const score = session.results.filter(r => r.correct).length
                 const pct = Math.round((score / session.results.length) * 100)
                 return (
-                  <Link key={session.id} to={`/report/${session.id}`} style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '0.85rem 1.25rem',
-                    background: '#fff',
-                    border: '3px solid #1A1A2E',
-                    borderRadius: '14px',
-                    boxShadow: '3px 3px 0 #ddd',
-                    textDecoration: 'none',
-                    color: '#1A1A2E',
-                  }}>
+                  <Link key={session.id} to={`/report/${session.id}`} className={styles.sessionLink}>
                     <div>
-                      <span style={{ fontWeight: 800, fontSize: '0.95rem' }}>{session.wordListName}</span>
-                      <span style={{ color: '#888', fontSize: '0.8rem', marginLeft: '0.75rem' }}>
+                      <span className="font-extrabold text-sm">{session.wordListName}</span>
+                      <span className="text-gray-400 text-xs ml-3">
                         {new Date(session.date).toLocaleDateString()}
                       </span>
                     </div>
-                    <span style={{
-                      fontFamily: "'Fredoka', sans-serif",
-                      fontSize: '1.1rem',
-                      color: pct >= 80 ? '#4ECDC4' : pct >= 50 ? '#FFD93D' : '#FF6B6B',
-                      fontWeight: 600,
-                    }}>
+                    <span className={`font-display text-lg font-semibold ${
+                      pct >= 80 ? 'text-teal' : pct >= 50 ? 'text-yellow' : 'text-coral'
+                    }`}>
                       {score}/{session.results.length} ({pct}%)
                     </span>
                   </Link>

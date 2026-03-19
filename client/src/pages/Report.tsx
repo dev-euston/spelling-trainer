@@ -1,19 +1,20 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useSessions } from '../store/spellingStore'
+import styles from './Report.module.css'
 
-function getStars(pct: number): string {
+function getStars(pct: number) {
   if (pct === 100) return '⭐⭐⭐'
   if (pct >= 70)   return '⭐⭐'
   if (pct >= 40)   return '⭐'
   return '💪'
 }
 
-function getMessage(pct: number): string {
-  if (pct === 100) return 'Perfect score! You\'re a spelling star!'
+function getMessage(pct: number) {
+  if (pct === 100) return "Perfect score! You're a spelling star!"
   if (pct >= 80)   return 'Amazing work! Nearly perfect!'
   if (pct >= 60)   return 'Great effort! Keep practising!'
-  if (pct >= 40)   return 'Good try! You\'re getting there!'
-  return 'Keep practising — you\'ll get it!'
+  if (pct >= 40)   return "Good try! You're getting there!"
+  return "Keep practising — you'll get it!"
 }
 
 export default function Report() {
@@ -24,10 +25,10 @@ export default function Report() {
 
   if (!session) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FFFBF0' }}>
-        <div style={{ textAlign: 'center' }}>
-          <p style={{ fontFamily: "'Fredoka', sans-serif", fontSize: '1.5rem', color: '#888' }}>Session not found.</p>
-          <Link to="/" style={{ color: '#6C5CE7', fontWeight: 800 }}>← Back to Home</Link>
+      <div className="min-h-screen bg-cream flex items-center justify-center">
+        <div className="text-center">
+          <p className="font-display text-[1.5rem] text-gray-400">Session not found.</p>
+          <Link to="/" className="text-grape font-extrabold">← Back to Home</Link>
         </div>
       </div>
     )
@@ -36,182 +37,72 @@ export default function Report() {
   const correct = session.results.filter(r => r.correct).length
   const total = session.results.length
   const pct = Math.round((correct / total) * 100)
-  const stars = getStars(pct)
-  const message = getMessage(pct)
-  const scoreColor = pct >= 80 ? '#4ECDC4' : pct >= 50 ? '#FFD93D' : '#FF6B6B'
+
+  const tier = pct >= 80 ? 'Good' : pct >= 50 ? 'Mid' : 'Bad'
+  const scoreCardClass = `anim-pop-in ${styles.scoreCard} ${styles[`scoreCard${tier}`]}`
+  const scoreClass = styles[`score${tier}`]
 
   return (
-    <div style={{ minHeight: '100vh', background: '#FFFBF0' }}>
-      {/* Header */}
-      <header style={{
-        background: '#1A1A2E',
-        padding: '1.25rem 2rem',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '1rem',
-      }}>
-        <Link to="/" style={{
-          color: '#FFD93D',
-          textDecoration: 'none',
-          fontWeight: 800,
-          fontFamily: "'Fredoka', sans-serif",
-          fontSize: '1.1rem',
-        }}>
+    <div className="min-h-screen bg-cream">
+      <header className="bg-navy px-8 py-5 flex items-center gap-4">
+        <Link to="/" className="font-display text-yellow font-extrabold text-[1.1rem] no-underline">
           ← Home
         </Link>
-        <h1 style={{
-          fontFamily: "'Fredoka', sans-serif",
-          fontSize: '1.75rem',
-          color: '#FFD93D',
-          margin: 0,
-        }}>
-          Your Results
-        </h1>
+        <h1 className="font-display text-yellow text-[1.75rem] m-0">Your Results</h1>
       </header>
 
-      <main style={{ maxWidth: '600px', margin: '0 auto', padding: '2rem 1.5rem' }}>
-
+      <main className="max-w-xl mx-auto px-6 py-8">
         {/* Score card */}
-        <div className="anim-pop-in" style={{
-          background: '#1A1A2E',
-          borderRadius: '24px',
-          border: `4px solid ${scoreColor}`,
-          boxShadow: `6px 6px 0 ${scoreColor}`,
-          padding: '2.5rem',
-          textAlign: 'center',
-          marginBottom: '2rem',
-        }}>
-          <div style={{ fontSize: '3rem', marginBottom: '0.5rem', lineHeight: 1 }}>{stars}</div>
-          <div style={{
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: '5rem',
-            color: scoreColor,
-            lineHeight: 1,
-            fontWeight: 600,
-          }}>
+        <div className={scoreCardClass}>
+          <div className="text-[3rem] mb-2 leading-none">{getStars(pct)}</div>
+          <div className={`font-display text-[5rem] leading-none font-semibold ${scoreClass}`}>
             {pct}%
           </div>
-          <div style={{
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: '1.2rem',
-            color: '#8888aa',
-            marginTop: '0.25rem',
-          }}>
+          <div className="font-display text-[1.2rem] text-[#8888aa] mt-1">
             {correct} out of {total} correct
           </div>
-          <div style={{
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: '1.4rem',
-            color: '#fff',
-            marginTop: '1rem',
-          }}>
-            {message}
+          <div className="font-display text-[1.4rem] text-white mt-4">
+            {getMessage(pct)}
           </div>
         </div>
 
-        {/* Word-by-word breakdown */}
-        <h2 style={{
-          fontFamily: "'Fredoka', sans-serif",
-          fontSize: '1.5rem',
-          color: '#1A1A2E',
-          margin: '0 0 1rem',
-        }}>
-          Word Breakdown
-        </h2>
+        {/* Word breakdown */}
+        <h2 className="font-display text-[1.5rem] text-navy mt-0 mb-4">Word Breakdown</h2>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '2rem' }}>
+        <div className="flex flex-col gap-2.5 mb-8">
           {session.results.map((result, i) => (
-            <div key={i} className="anim-slide-up" style={{
-              animationDelay: `${i * 0.04}s`,
-              display: 'flex',
-              alignItems: 'center',
-              padding: '0.85rem 1.25rem',
-              background: result.correct ? '#E8FAF8' : '#FFF0F0',
-              border: `3px solid ${result.correct ? '#4ECDC4' : '#FF6B6B'}`,
-              borderRadius: '14px',
-              boxShadow: `3px 3px 0 ${result.correct ? '#32a89f' : '#c94a4a'}`,
-              gap: '0.75rem',
-            }}>
-              <span style={{ fontSize: '1.3rem', flexShrink: 0 }}>
-                {result.correct ? '✅' : '❌'}
-              </span>
-              <div style={{ flex: 1 }}>
-                <span style={{
-                  fontFamily: "'Fredoka', sans-serif",
-                  fontSize: '1.15rem',
-                  color: '#1A1A2E',
-                  letterSpacing: '1px',
-                }}>
+            <div
+              key={i}
+              className={`anim-slide-up ${styles.resultItem} ${result.correct ? styles.resultCorrect : styles.resultWrong}`}
+              style={{ animationDelay: `${i * 0.04}s` }}
+            >
+              <span className="text-[1.3rem] shrink-0">{result.correct ? '✅' : '❌'}</span>
+              <div className="flex-1">
+                <span className="font-display text-[1.15rem] text-navy tracking-wide">
                   {result.word}
                 </span>
                 {!result.correct && result.attempt && (
-                  <span style={{
-                    marginLeft: '0.75rem',
-                    fontSize: '0.85rem',
-                    color: '#FF6B6B',
-                    fontWeight: 700,
-                  }}>
+                  <span className="ml-3 text-sm text-coral font-bold">
                     (you wrote: "{result.attempt}")
                   </span>
                 )}
               </div>
-              <span style={{
-                fontFamily: "'Fredoka', sans-serif",
-                fontSize: '1rem',
-                color: result.correct ? '#4ECDC4' : '#FF6B6B',
-                fontWeight: 600,
-              }}>
+              <span className={`font-display text-base font-semibold ${result.correct ? 'text-teal' : 'text-coral'}`}>
                 {result.correct ? '+1' : '0'}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Action buttons */}
-        <div style={{ display: 'flex', gap: '1rem' }}>
+        {/* Actions */}
+        <div className="flex gap-4">
           <button
             onClick={() => navigate(`/session/${session.wordListId}`)}
-            style={{
-              flex: 1,
-              padding: '1rem',
-              background: '#6C5CE7',
-              color: '#fff',
-              fontFamily: "'Fredoka', sans-serif",
-              fontSize: '1.2rem',
-              border: '3px solid #1A1A2E',
-              borderRadius: '14px',
-              boxShadow: '4px 4px 0 #1A1A2E',
-              cursor: 'pointer',
-              transition: 'transform 0.1s, box-shadow 0.1s',
-            }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLButtonElement).style.transform = 'translate(-1px,-1px)'
-              ;(e.currentTarget as HTMLButtonElement).style.boxShadow = '5px 5px 0 #1A1A2E'
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLButtonElement).style.transform = ''
-              ;(e.currentTarget as HTMLButtonElement).style.boxShadow = '4px 4px 0 #1A1A2E'
-            }}
+            className={styles.tryAgainBtn}
           >
             🔄 Try Again
           </button>
-          <Link to="/" style={{
-            flex: 1,
-            padding: '1rem',
-            background: '#FFD93D',
-            color: '#1A1A2E',
-            fontFamily: "'Fredoka', sans-serif",
-            fontSize: '1.2rem',
-            border: '3px solid #1A1A2E',
-            borderRadius: '14px',
-            boxShadow: '4px 4px 0 #1A1A2E',
-            cursor: 'pointer',
-            textDecoration: 'none',
-            textAlign: 'center',
-            display: 'block',
-          }}>
-            🏠 Home
-          </Link>
+          <Link to="/" className={styles.homeLink}>🏠 Home</Link>
         </div>
       </main>
     </div>

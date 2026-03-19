@@ -1,25 +1,32 @@
 @import "tailwindcss";
 
-*, *::before, *::after {
-  box-sizing: border-box;
+@theme {
+  --font-display: 'Fredoka', sans-serif;
+  --font-sans: 'Nunito', sans-serif;
+
+  --color-cream:  #FFFBF0;
+  --color-navy:   #1A1A2E;
+  --color-coral:  #FF6B6B;
+  --color-teal:   #4ECDC4;
+  --color-yellow: #FFD93D;
+  --color-grape:  #6C5CE7;
+  --color-blush:  #FF8FB1;
+  --color-mint:   #A8EDCA;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: 'Nunito', sans-serif;
-  background: #FFFBF0;
-  color: #1A1A2E;
+  background: var(--color-cream);
+  color: var(--color-navy);
 }
 
-#root {
-  min-height: 100vh;
-}
-
-/* Keyframe animations */
+/* ── Keyframe animations ── */
 @keyframes pop-in {
   0%   { transform: scale(0.7); opacity: 0; }
   70%  { transform: scale(1.08); }
-  100% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1);   opacity: 1; }
 }
 
 @keyframes shake {
@@ -35,17 +42,12 @@ body {
   50%       { transform: translateY(-8px); }
 }
 
-@keyframes star-burst {
-  0%   { transform: scale(0) rotate(0deg); opacity: 1; }
-  100% { transform: scale(2.5) rotate(180deg); opacity: 0; }
-}
-
 @keyframes slide-up {
   from { transform: translateY(24px); opacity: 0; }
   to   { transform: translateY(0);    opacity: 1; }
 }
 
-.anim-pop-in   { animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.anim-shake    { animation: shake 0.5s ease both; }
-.anim-float    { animation: float 3s ease-in-out infinite; }
+.anim-pop-in   { animation: pop-in   0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-shake    { animation: shake    0.5s ease both; }
+.anim-float    { animation: float    3s   ease-in-out infinite; }
 .anim-slide-up { animation: slide-up 0.35s ease both; }
