@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# Spell Star — Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite frontend for the Spell Star spelling trainer.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev              # Start Vite dev server (http://localhost:5173)
+npm run build            # tsc + Vite production build
+npm run preview          # Preview production build locally
+npm run lint             # ESLint
+npm test                 # Vitest single run
+npm run test:watch       # Vitest watch mode
+npm run test:coverage    # Vitest with v8 coverage report (HTML output → coverage/)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── shared/              # Used across multiple pages
+│   │   ├── PageHeader.tsx
+│   │   └── EmptyState.tsx
+│   ├── home/                # Home page components
+│   │   ├── WordListCard.tsx + .module.css
+│   │   └── SessionHistoryItem.tsx + .module.css
+│   ├── session/             # Session page components
+│   │   ├── StarBackground.tsx
+│   │   ├── ProgressBar.tsx + .module.css
+│   │   ├── SpeakButton.tsx + .module.css
+│   │   ├── WordInput.tsx + .module.css
+│   │   └── FeedbackMessage.tsx
+│   └── report/              # Report page components
+│       ├── ScoreCard.tsx + .module.css
+│       └── WordResultItem.tsx + .module.css
+├── pages/                   # Route-level orchestrators (thin)
+│   ├── Home.tsx + .module.css
+│   ├── WordListEditor.tsx + .module.css
+│   ├── Session.tsx + .module.css
+│   └── Report.tsx + .module.css
+├── store/
+│   └── spellingStore.ts     # useWordLists + useSessions hooks (localStorage)
+├── types/
+│   └── index.ts             # WordList, WordResult, SessionResult
+├── test/
+│   └── setup.ts             # jest-dom + jsdom localStorage polyfill
+├── App.tsx                  # React Router config
+└── index.css                # Global styles + @keyframes
+```
+
+## Architecture
+
+**Pages are thin orchestrators** — they hold state and logic, but render only composed components. No inline JSX for self-contained UI pieces.
+
+**Components are grouped by feature** — `shared/` for cross-page components, `home/`, `session/`, `report/` for page-specific ones. Each component owns its CSS Module where custom styling is needed; pure Tailwind components have no module file.
+
+**CSS strategy** — Tailwind utilities for layout and spacing. CSS Modules only for styles Tailwind cannot express: animations, complex variant classes, focus glows, neo-brutalist shadows.
+
+**Store** — `spellingStore.ts` exposes two React hooks that read/write localStorage. No global state library; hooks are called at the page level and props flow down.
+
+## Testing
+
+Tests live next to source files (`Foo.tsx` → `Foo.test.tsx`). TDD is required — write the failing test first, watch it fail, then implement.
+
+**Coverage targets:** 100% statements/branches/functions on all components and store logic.
+
+**Known untestable:**
+- `Session.tsx` — requires `window.speechSynthesis` unavailable in jsdom
+- `types/index.ts` — type-only file, no runtime code
+
+Run the coverage report:
+
+```bash
+npm run test:coverage
+# HTML report written to coverage/index.html
+```
+
+## CSS Modules + Tailwind
+
+Global keyframe animations (`float`, `shake`, `pop`, `slide-up`) are defined in `index.css` and referenced by name in component CSS Modules. The `@keyframes` declarations never move out of `index.css`.
+
+Custom Tailwind tokens (defined in `index.css`):
+
+| Token | Value |
+|---|---|
+| `font-display` | Fredoka |
+| `bg-cream` / `text-cream` | `#FDFAF3` |
+| `bg-navy` / `text-navy` | `#1A1A2E` |
+| `text-yellow` | `#FFD93D` |
+| `text-coral` | `#FF6B6B` |
+| `text-teal` | `#4ECDC4` |
+| `text-grape` | `#6C5CE7` |
