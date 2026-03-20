@@ -1,4 +1,4 @@
-import type { WordResult } from '../types'
+import type { WordResult } from '../../types'
 import styles from './WordResultItem.module.css'
 
 interface Props {

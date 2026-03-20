@@ -1,4 +1,4 @@
-import { RefObject } from 'react'
+import type { RefObject } from 'react'
 import styles from './WordInput.module.css'
 
 interface Props {
@@ -6,7 +6,7 @@ interface Props {
   onChange: (val: string) => void
   onSubmit: () => void
   disabled: boolean
-  inputRef: RefObject<HTMLInputElement>
+  inputRef: RefObject<HTMLInputElement | null>
   feedback: 'correct' | 'wrong' | null
 }
 

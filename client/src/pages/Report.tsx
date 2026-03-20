@@ -1,8 +1,8 @@
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useSessions } from '../store/spellingStore'
-import PageHeader from '../components/PageHeader'
-import ScoreCard from '../components/ScoreCard'
-import WordResultItem from '../components/WordResultItem'
+import PageHeader from '../components/shared/PageHeader'
+import ScoreCard from '../components/report/ScoreCard'
+import WordResultItem from '../components/report/WordResultItem'
 import styles from './Report.module.css'
 
 export default function Report() {

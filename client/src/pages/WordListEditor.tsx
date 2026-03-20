@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useWordLists } from '../store/spellingStore'
 import type { WordList } from '../types'
-import PageHeader from '../components/PageHeader'
+import PageHeader from '../components/shared/PageHeader'
 import styles from './WordListEditor.module.css'
 
 export default function WordListEditor() {

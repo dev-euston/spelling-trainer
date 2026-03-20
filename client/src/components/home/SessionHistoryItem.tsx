@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { SessionResult } from '../types'
+import type { SessionResult } from '../../types'
 import styles from './SessionHistoryItem.module.css'
 
 interface Props {

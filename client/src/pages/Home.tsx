@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useWordLists, useSessions } from '../store/spellingStore'
-import WordListCard from '../components/WordListCard'
-import SessionHistoryItem from '../components/SessionHistoryItem'
-import EmptyState from '../components/EmptyState'
+import WordListCard from '../components/home/WordListCard'
+import SessionHistoryItem from '../components/home/SessionHistoryItem'
+import EmptyState from '../components/shared/EmptyState'
 import styles from './Home.module.css'
 
 export default function Home() {

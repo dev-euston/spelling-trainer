@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { WordList } from '../types'
+import type { WordList } from '../../types'
 import styles from './WordListCard.module.css'
 
 const CARD_CLASSES = [

@@ -3,11 +3,11 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useWordLists, useSessions } from '../store/spellingStore'
 import type { WordResult } from '../types'
 import styles from './Session.module.css'
-import StarBackground from '../components/StarBackground'
-import ProgressBar from '../components/ProgressBar'
-import SpeakButton from '../components/SpeakButton'
-import WordInput from '../components/WordInput'
-import FeedbackMessage from '../components/FeedbackMessage'
+import StarBackground from '../components/session/StarBackground'
+import ProgressBar from '../components/session/ProgressBar'
+import SpeakButton from '../components/session/SpeakButton'
+import WordInput from '../components/session/WordInput'
+import FeedbackMessage from '../components/session/FeedbackMessage'
 
 type Feedback = 'correct' | 'wrong' | null
 
