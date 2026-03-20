@@ -3,16 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useWordLists, useSessions } from '../store/spellingStore'
 import type { WordResult } from '../types'
 import styles from './Session.module.css'
+import StarBackground from '../components/StarBackground'
+import ProgressBar from '../components/ProgressBar'
+import SpeakButton from '../components/SpeakButton'
+import WordInput from '../components/WordInput'
+import FeedbackMessage from '../components/FeedbackMessage'
 
 type Feedback = 'correct' | 'wrong' | null
-
-const STAR_POSITIONS = [
-  { left: '15%', top: '10%', size: '1rem',   delay: '0s',    dur: '3s' },
-  { left: '75%', top: '28%', size: '1.5rem', delay: '0.6s',  dur: '4s' },
-  { left: '50%', top: '46%', size: '1rem',   delay: '1.2s',  dur: '5s' },
-  { left: '25%', top: '64%', size: '1.5rem', delay: '1.8s',  dur: '4s' },
-  { left: '88%', top: '82%', size: '2rem',   delay: '2.4s',  dur: '3s' },
-]
 
 export default function Session() {
   const { id } = useParams<{ id: string }>()
@@ -95,37 +92,11 @@ export default function Session() {
 
   if (!wordList || words.length === 0) return null
 
-  const progressPct = (currentIndex / words.length) * 100
-
-  const inputClass = [
-    styles.wordInput,
-    feedback === 'correct' ? styles.wordInputCorrect : '',
-    feedback === 'wrong'   ? styles.wordInputWrong   : '',
-    feedback === 'wrong'   ? 'anim-shake'            : '',
-  ].filter(Boolean).join(' ')
-
   return (
     <div className={styles.page}>
-      {/* Decorative background stars */}
-      {STAR_POSITIONS.map((s, i) => (
-        <div
-          key={i}
-          className="absolute select-none pointer-events-none opacity-[0.12]"
-          style={{
-            top: s.top, left: s.left,
-            fontSize: s.size,
-            animation: `float ${s.dur} ease-in-out infinite`,
-            animationDelay: s.delay,
-          }}
-        >
-          ⭐
-        </div>
-      ))}
+      <StarBackground />
 
-      {/* Progress bar */}
-      <div className={styles.progressTrack}>
-        <div className={styles.progressFill} style={{ width: `${progressPct}%` }} />
-      </div>
+      <ProgressBar current={currentIndex} total={words.length} />
 
       {/* Top bar */}
       <div className={styles.topBar}>
@@ -140,45 +111,22 @@ export default function Session() {
 
       {/* Card */}
       <div className={`anim-pop-in ${styles.card}`} key={currentIndex}>
-        <button
-          onClick={() => speak(currentWord)}
-          disabled={isSpeaking}
-          className={`${styles.speakBtn} ${isSpeaking ? styles.speakBtnActive : ''}`}
-          title="Hear the word"
-        >
-          {isSpeaking ? '🔊' : '🔈'}
-        </button>
+        <SpeakButton isSpeaking={isSpeaking} onSpeak={() => speak(currentWord)} />
 
         <p className="font-display text-base text-gray-400 m-0 mb-6 tracking-wide">
           {isSpeaking ? 'Listening…' : 'Tap 🔈 to hear the word again'}
         </p>
 
-        <input
-          ref={inputRef}
-          type="text"
+        <WordInput
           value={input}
-          onChange={e => setInput(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+          onChange={(val) => setInput(val)}
+          onSubmit={handleSubmit}
           disabled={!!feedback}
-          placeholder="Type the word..."
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          className={inputClass}
+          inputRef={inputRef}
+          feedback={feedback}
         />
 
-        {feedback === 'correct' && (
-          <div className="anim-pop-in font-display text-teal text-[1.5rem] mt-4">
-            ✅ Correct! Well done! ⭐
-          </div>
-        )}
-        {feedback === 'wrong' && (
-          <div className="anim-pop-in font-display text-coral mt-4">
-            <div className="text-[1.3rem]">❌ The correct spelling is:</div>
-            <div className="text-[2rem] text-navy tracking-[3px] mt-1">{currentWord}</div>
-          </div>
-        )}
+        <FeedbackMessage feedback={feedback} word={currentWord} />
 
         {!feedback && (
           <button

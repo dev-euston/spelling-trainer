@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { useNavigate, useParams, Link } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useWordLists } from '../store/spellingStore'
 import type { WordList } from '../types'
+import PageHeader from '../components/PageHeader'
 import styles from './WordListEditor.module.css'
 
 export default function WordListEditor() {
@@ -44,12 +45,7 @@ export default function WordListEditor() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <header className="bg-navy px-8 py-5 flex items-center gap-4">
-        <Link to="/" className={styles.backLink}>← Back</Link>
-        <h1 className="font-display text-yellow text-[1.75rem] m-0">
-          {isNew ? 'New Word List' : 'Edit Word List'}
-        </h1>
-      </header>
+      <PageHeader title={isNew ? 'New Word List' : 'Edit Word List'} backTo="/" />
 
       <main className="max-w-xl mx-auto px-6 py-8">
         {/* Name */}

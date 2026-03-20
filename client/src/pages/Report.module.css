@@ -1,39 +1,3 @@
-/* ── Score card ── */
-.scoreCard {
-  border-radius: 24px;
-  padding: 2.5rem;
-  text-align: center;
-  margin-bottom: 2rem;
-  background: #1A1A2E;
-}
-.scoreCardGood { border: 4px solid #4ECDC4; box-shadow: 6px 6px 0 #4ECDC4; }
-.scoreCardMid  { border: 4px solid #FFD93D; box-shadow: 6px 6px 0 #FFD93D; }
-.scoreCardBad  { border: 4px solid #FF6B6B; box-shadow: 6px 6px 0 #FF6B6B; }
-
-.scoreGood { color: #4ECDC4; }
-.scoreMid  { color: #FFD93D; }
-.scoreBad  { color: #FF6B6B; }
-
-/* ── Result rows ── */
-.resultItem {
-  display: flex;
-  align-items: center;
-  padding: 0.85rem 1.25rem;
-  border: 3px solid;
-  border-radius: 14px;
-  gap: 0.75rem;
-}
-.resultCorrect {
-  background: #E8FAF8;
-  border-color: #4ECDC4;
-  box-shadow: 3px 3px 0 #32a89f;
-}
-.resultWrong {
-  background: #FFF0F0;
-  border-color: #FF6B6B;
-  box-shadow: 3px 3px 0 #c94a4a;
-}
-
 /* ── Action buttons ── */
 .tryAgainBtn {
   flex: 1;

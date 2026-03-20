@@ -1,59 +1,3 @@
-/* ── Word list cards ── */
-.card {
-  border: 3px solid #1A1A2E;
-  border-radius: 16px;
-  padding: 1rem 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.card0 { background: #FF6B6B; box-shadow: 4px 4px 0 #c94a4a; }
-.card1 { background: #4ECDC4; box-shadow: 4px 4px 0 #32a89f; }
-.card2 { background: #FFD93D; box-shadow: 4px 4px 0 #c9a820; }
-.card3 { background: #6C5CE7; box-shadow: 4px 4px 0 #4a3db0; }
-.card4 { background: #FF8FB1; box-shadow: 4px 4px 0 #c96b8a; }
-.card5 { background: #A8EDCA; box-shadow: 4px 4px 0 #6bc49a; }
-
-.textLight      { color: #fff; }
-.textDark       { color: #1A1A2E; }
-.textLightMuted { color: rgba(255, 255, 255, 0.75); }
-.textDarkMuted  { color: rgba(26, 26, 46, 0.65); }
-
-/* ── Card action buttons ── */
-.editBtn {
-  padding: 0.45rem 0.9rem;
-  background: rgba(255, 255, 255, 0.35);
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 800;
-  border: 2px solid rgba(0, 0, 0, 0.2);
-}
-
-.deleteBtn {
-  padding: 0.45rem 0.7rem;
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 10px;
-  border: 2px solid rgba(0, 0, 0, 0.2);
-  font-size: 0.85rem;
-  font-weight: 800;
-  cursor: pointer;
-  font-family: inherit;
-  line-height: 1;
-}
-
-.practiceBtn {
-  padding: 0.45rem 1rem;
-  background: #1A1A2E;
-  color: #FFD93D;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
 /* ── New list CTA ── */
 .newListBtn {
   display: inline-flex;
@@ -71,25 +15,6 @@
   transition: transform 0.1s, box-shadow 0.1s;
 }
 .newListBtn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #1A1A2E;
-}
-
-/* ── Recent session row ── */
-.sessionLink {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.85rem 1.25rem;
-  background: #fff;
-  border: 3px solid #1A1A2E;
-  border-radius: 14px;
-  box-shadow: 3px 3px 0 #ddd;
-  text-decoration: none;
-  color: #1A1A2E;
-  transition: transform 0.1s, box-shadow 0.1s;
-}
-.sessionLink:hover {
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 #1A1A2E;
 }

@@ -11,22 +11,6 @@
   overflow: hidden;
 }
 
-/* ── Progress bar ── */
-.progressTrack {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-}
-.progressFill {
-  height: 100%;
-  background: #FFD93D;
-  transition: width 0.5s ease;
-  border-radius: 0 3px 3px 0;
-}
-
 /* ── Top bar ── */
 .topBar {
   position: absolute;
@@ -65,47 +49,6 @@
   max-width: 480px;
   text-align: center;
 }
-
-/* ── Speak button ── */
-.speakBtn {
-  background: #FFD93D;
-  border: 3px solid #1A1A2E;
-  border-radius: 50%;
-  width: 90px;
-  height: 90px;
-  font-size: 2.5rem;
-  cursor: pointer;
-  box-shadow: 4px 4px 0 #1A1A2E;
-  margin-bottom: 1.5rem;
-  transition: background 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-inline: auto;
-}
-.speakBtnActive {
-  background: #4ECDC4;
-  cursor: default;
-  animation: float 1s ease-in-out infinite;
-}
-
-/* ── Word input ── */
-.wordInput {
-  width: 100%;
-  padding: 1rem;
-  font-size: 1.6rem;
-  font-family: 'Fredoka', sans-serif;
-  text-align: center;
-  border: 3px solid #1A1A2E;
-  border-radius: 14px;
-  background: #fff;
-  outline: none;
-  transition: border-color 0.2s, background 0.2s;
-  letter-spacing: 2px;
-}
-.wordInput:focus          { border-color: #6C5CE7; }
-.wordInputCorrect         { border-color: #4ECDC4 !important; background: #E8FAF8; }
-.wordInputWrong           { border-color: #FF6B6B !important; background: #FFF0F0; }
 
 /* ── Submit button ── */
 .submitBtn {

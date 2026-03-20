@@ -1,0 +1,15 @@
+/* ── Progress bar ── */
+.progressTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.progressFill {
+  height: 100%;
+  background: #FFD93D;
+  transition: width 0.5s ease;
+  border-radius: 0 3px 3px 0;
+}

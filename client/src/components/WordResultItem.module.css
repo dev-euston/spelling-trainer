@@ -1,0 +1,19 @@
+/* ── Result rows ── */
+.resultItem {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border: 3px solid;
+  border-radius: 14px;
+  gap: 0.75rem;
+}
+.resultCorrect {
+  background: #E8FAF8;
+  border-color: #4ECDC4;
+  box-shadow: 3px 3px 0 #32a89f;
+}
+.resultWrong {
+  background: #FFF0F0;
+  border-color: #FF6B6B;
+  box-shadow: 3px 3px 0 #c94a4a;
+}

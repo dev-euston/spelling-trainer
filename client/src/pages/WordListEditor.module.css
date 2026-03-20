@@ -37,11 +37,3 @@
   box-shadow: 5px 5px 0 #1A1A2E;
 }
 
-/* ── Back link ── */
-.backLink {
-  color: #FFD93D;
-  text-decoration: none;
-  font-weight: 800;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.1rem;
-}

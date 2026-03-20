@@ -1,0 +1,17 @@
+/* ── Word input ── */
+.wordInput {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.6rem;
+  font-family: 'Fredoka', sans-serif;
+  text-align: center;
+  border: 3px solid #1A1A2E;
+  border-radius: 14px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  letter-spacing: 2px;
+}
+.wordInput:focus          { border-color: #6C5CE7; }
+.wordInputCorrect         { border-color: #4ECDC4 !important; background: #E8FAF8; }
+.wordInputWrong           { border-color: #FF6B6B !important; background: #FFF0F0; }
