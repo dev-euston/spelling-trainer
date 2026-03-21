@@ -3,5 +3,5 @@ dist/
 .env
 .env.local
 *.log
-.claude/
+.claude/settings.local.json
 docs/

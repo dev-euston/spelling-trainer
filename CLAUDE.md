@@ -72,7 +72,8 @@ npm run db:seed      # Seed word lists
 - Test files live next to the source file they test (e.g. `Foo.tsx` → `Foo.test.tsx`)
 - Components that use `Link` or routing must be wrapped in `MemoryRouter` or `createMemoryRouter` + `RouterProvider`
 - Do not test CSS class names — `css: false` in vitest config means CSS modules return `{}`; test behaviour instead
-- Known untestable: `Session.tsx` (requires `window.speechSynthesis` unavailable in jsdom); `types/index.ts` (type-only, no runtime code)
+- Known untestable: `types/index.ts` (type-only, no runtime code)
+- `Session.tsx` is testable by mocking `window.speechSynthesis` and `SpeechSynthesisUtterance` with `vi.fn()`, and using `vi.useFakeTimers()` + `act(() => vi.advanceTimersByTime(...))` to control the feedback/advance timeouts
 - Do not skip coverage gaps silently — document why a branch is infeasible if it cannot be reached in tests
 
 ## Documentation

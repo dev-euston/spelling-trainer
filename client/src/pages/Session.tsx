@@ -63,7 +63,7 @@ export default function Session() {
     if (!wordList) navigate('/')
   }, [wordList, navigate])
 
-  const advance = useCallback(() => {
+  const advance = useCallback((latestResults: WordResult[]) => {
     if (isLast) {
       const sessionId = crypto.randomUUID()
       saveSession({
@@ -71,7 +71,7 @@ export default function Session() {
         wordListId: id!,
         wordListName: wordList!.name,
         date: new Date().toISOString(),
-        results: [...results],
+        results: latestResults,
       })
       navigate(`/report/${sessionId}`)
     } else {
@@ -79,15 +79,16 @@ export default function Session() {
       setInput('')
       setFeedback(null)
     }
-  }, [isLast, results, id, wordList, saveSession, navigate])
+  }, [isLast, id, wordList, saveSession, navigate])
 
   const handleSubmit = () => {
     if (feedback || !input.trim()) return
     const attempt = input.trim().toLowerCase()
     const correct = attempt === currentWord
-    setResults(prev => [...prev, { word: currentWord, attempt, correct }])
+    const newResults = [...results, { word: currentWord, attempt, correct }]
+    setResults(newResults)
     setFeedback(correct ? 'correct' : 'wrong')
-    setTimeout(() => advance(), correct ? 900 : 1800)
+    setTimeout(() => advance(newResults), correct ? 900 : 1800)
   }
 
   if (!wordList || words.length === 0) return null
