@@ -4,9 +4,10 @@ import styles from './SessionHistoryItem.module.css'
 
 interface Props {
   session: SessionResult
+  onDelete?: (id: string) => void
 }
 
-export default function SessionHistoryItem({ session }: Props) {
+export default function SessionHistoryItem({ session, onDelete }: Props) {
   const score = session.results.filter(r => r.correct).length
   const pct = Math.round((score / session.results.length) * 100)
   return (
@@ -22,6 +23,15 @@ export default function SessionHistoryItem({ session }: Props) {
       }`}>
         {score}/{session.results.length} ({pct}%)
       </span>
+      {onDelete && (
+        <button
+          onClick={e => { e.preventDefault(); onDelete(session.id) }}
+          className="ml-2 text-gray-400 hover:text-coral text-sm leading-none"
+          aria-label="Delete session"
+        >
+          ✕
+        </button>
+      )}
     </Link>
   )
 }

@@ -1,12 +1,13 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import SessionHistoryItem from './SessionHistoryItem'
 import type { SessionResult } from '../../types'
 
-function renderItem(session: SessionResult) {
+function renderItem(session: SessionResult, onDelete?: (id: string) => void) {
   return render(
     <MemoryRouter>
-      <SessionHistoryItem session={session} />
+      <SessionHistoryItem session={session} onDelete={onDelete} />
     </MemoryRouter>
   )
 }
@@ -67,5 +68,13 @@ describe('SessionHistoryItem', () => {
     })
     renderItem(session)
     expect(screen.getByText('0/4 (0%)')).toBeInTheDocument()
+  })
+
+  test('calls onDelete with the session id when the delete button is clicked', async () => {
+    const onDelete = jest.fn()
+    renderItem(makeSession(), onDelete)
+    await userEvent.click(screen.getByRole('button', { name: /delete/i }))
+    expect(onDelete).toHaveBeenCalledTimes(1)
+    expect(onDelete).toHaveBeenCalledWith('session-1')
   })
 })

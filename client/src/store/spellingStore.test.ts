@@ -129,4 +129,15 @@ describe('useSessions', () => {
     const { result } = renderHook(() => useSessions())
     expect(result.current.getSession('nonexistent')).toBeUndefined()
   })
+
+  test('deleteAttempt removes the target entry and leaves the rest intact', () => {
+    const { result } = renderHook(() => useSessions())
+    const sess1 = makeSession({ id: 'sess-1' })
+    const sess2 = makeSession({ id: 'sess-2' })
+    act(() => { result.current.saveSession(sess1) })
+    act(() => { result.current.saveSession(sess2) })
+    act(() => { result.current.deleteAttempt('sess-1') })
+    expect(result.current.sessions).toHaveLength(1)
+    expect(result.current.sessions[0].id).toBe('sess-2')
+  })
 })
