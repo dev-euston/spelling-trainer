@@ -18,3 +18,23 @@
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 #1A1A2E;
 }
+
+/* ── History toolbar ── */
+.historyToolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.deleteBtn {
+  color: #fff;
+  background: #e53e3e;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+.deleteBtn:hover {
+  background: #c53030;
+}

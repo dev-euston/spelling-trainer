@@ -1,12 +1,16 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import SessionHistoryItem from './SessionHistoryItem'
 import type { SessionResult } from '../../types'
 
-function renderItem(session: SessionResult) {
+function renderItem(
+  session: SessionResult,
+  props: { isSelectable?: boolean; isSelected?: boolean; onToggle?: (id: string, checked: boolean) => void } = {}
+) {
   return render(
     <MemoryRouter>
-      <SessionHistoryItem session={session} />
+      <SessionHistoryItem session={session} {...props} />
     </MemoryRouter>
   )
 }
@@ -67,5 +71,39 @@ describe('SessionHistoryItem', () => {
     })
     renderItem(session)
     expect(screen.getByText('0/4 (0%)')).toBeInTheDocument()
+  })
+
+  describe('checkbox behaviour', () => {
+    test('does not render a checkbox when isSelectable is omitted', () => {
+      renderItem(makeSession())
+      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
+    })
+
+    test('does not render a checkbox when isSelectable is false', () => {
+      renderItem(makeSession(), { isSelectable: false })
+      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
+    })
+
+    test('renders a checkbox when isSelectable is true', () => {
+      renderItem(makeSession(), { isSelectable: true, onToggle: () => {} })
+      expect(screen.getByRole('checkbox')).toBeInTheDocument()
+    })
+
+    test('checking the checkbox calls onToggle with the session id and true', async () => {
+      const onToggle = jest.fn()
+      renderItem(makeSession(), { isSelectable: true, isSelected: false, onToggle })
+      await userEvent.click(screen.getByRole('checkbox'))
+      expect(onToggle).toHaveBeenCalledWith('session-1', true)
+    })
+
+    test('checkbox is checked when isSelected is true', () => {
+      renderItem(makeSession(), { isSelectable: true, isSelected: true, onToggle: () => {} })
+      expect(screen.getByRole('checkbox')).toBeChecked()
+    })
+
+    test('checkbox is unchecked when isSelected is false', () => {
+      renderItem(makeSession(), { isSelectable: true, isSelected: false, onToggle: () => {} })
+      expect(screen.getByRole('checkbox')).not.toBeChecked()
+    })
   })
 })

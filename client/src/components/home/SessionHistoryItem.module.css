@@ -15,3 +15,8 @@
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 #1A1A2E;
 }
+.checkbox {
+  align-self: center;
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
