@@ -15,3 +15,21 @@
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 #1A1A2E;
 }
+
+.deleteButton {
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: #aaa;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+  line-height: 1;
+}
+.deleteButton:hover {
+  color: #c0392b;
+  background: #fdf0ee;
+}

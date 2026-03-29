@@ -7,7 +7,7 @@ import styles from './Home.module.css'
 
 export default function Home() {
   const { lists, deleteList } = useWordLists()
-  const { sessions } = useSessions()
+  const { sessions, deleteAttemptEntry, deleteAllAttempts } = useSessions()
 
   return (
     <div className="min-h-screen bg-cream">
@@ -34,10 +34,13 @@ export default function Home() {
 
         {sessions.length > 0 && (
           <div className="mt-10">
-            <h2 className="font-display text-[1.75rem] text-navy mt-0 mb-4">Recent Sessions</h2>
+            <div className="flex justify-between items-center mt-0 mb-4">
+              <h2 className="font-display text-[1.75rem] text-navy m-0">Recent Sessions</h2>
+              <button onClick={() => deleteAllAttempts()} className={styles.deleteAllBtn}>Delete all history</button>
+            </div>
             <div className="flex flex-col gap-3">
               {sessions.slice(0, 5).map(session => (
-                <SessionHistoryItem key={session.id} session={session} />
+                <SessionHistoryItem key={session.id} session={session} onDelete={() => deleteAttemptEntry(session.id)} />
               ))}
             </div>
           </div>

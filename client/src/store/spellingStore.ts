@@ -39,5 +39,16 @@ export function useSessions() {
 
   const getSession = (id: string) => sessions.find(s => s.id === id)
 
-  return { sessions, saveSession, getSession }
+  const deleteAttemptEntry = (id: string) => {
+    const updated = sessions.filter(s => s.id !== id)
+    setSessions(updated)
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify(updated))
+  }
+
+  const deleteAllAttempts = () => {
+    setSessions([])
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify([]))
+  }
+
+  return { sessions, saveSession, getSession, deleteAttemptEntry, deleteAllAttempts }
 }

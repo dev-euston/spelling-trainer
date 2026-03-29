@@ -18,3 +18,32 @@
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 #1A1A2E;
 }
+
+/* ── History header row ── */
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Delete all history button ── */
+.deleteAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  color: #e53e3e;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  border: 2px solid #e53e3e;
+  box-shadow: 2px 2px 0 #e53e3e;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+}
+.deleteAllBtn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #e53e3e;
+  background: #fff5f5;
+}
